@@ -1,0 +1,324 @@
+@import "tailwindcss";
+
+html, body {
+  height: 100%;
+}
+
+/* ─── Theme transitions ────────────────────────────────────────────────── */
+body,
+header,
+footer,
+.glass,
+.skill-card,
+.hero-cta-card,
+.glass-input,
+.section-divider,
+.nav-link,
+.toggle-btn,
+.footer-link,
+.footer-text-color,
+.footer-text-subtle {
+  transition:
+    background 300ms ease,
+    background-color 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease;
+}
+
+/* ─── Dark theme (default) ─────────────────────────────────────────────── */
+body {
+  background-color: #0d0d12;
+  background-image:
+    radial-gradient(1000px 700px at 8% 12%, rgba(34, 211, 238, 0.13), transparent 60%),
+    radial-gradient(1000px 700px at 92% 88%, rgba(168, 85, 247, 0.13), transparent 60%);
+}
+
+/* ─── Light theme overrides ────────────────────────────────────────────── */
+[data-theme="light"] body {
+  background-color: #f8f8ff;
+  background-image:
+    radial-gradient(1000px 700px at 8% 12%, rgba(34, 211, 238, 0.10), transparent 60%),
+    radial-gradient(1000px 700px at 92% 88%, rgba(168, 85, 247, 0.10), transparent 60%);
+  color: #18181b;
+}
+
+/* Text overrides — light mode */
+[data-theme="light"] .text-zinc-100,
+[data-theme="light"] .text-zinc-200 {
+  color: #18181b;
+}
+[data-theme="light"] .text-zinc-300 {
+  color: #3f3f46;
+}
+[data-theme="light"] .text-zinc-400 {
+  color: #71717a;
+}
+[data-theme="light"] .text-zinc-500 {
+  color: #a1a1aa;
+}
+
+/* Tailwind bg utility overrides — light mode */
+[data-theme="light"] .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+[data-theme="light"] .border-white\/10 {
+  border-color: rgba(0, 0, 0, 0.09);
+}
+[data-theme="light"] .border-white\/10.hover\:border-white\/20:hover {
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+/* ─── Navbar glass ─────────────────────────────────────────────────────── */
+.header-glass {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(13, 13, 18, 0.78);
+  border-color: rgba(255, 255, 255, 0.10);
+}
+[data-theme="light"] .header-glass {
+  background: rgba(248, 248, 255, 0.85);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* ─── Nav links ────────────────────────────────────────────────────────── */
+.nav-link {
+  color: #a1a1aa;
+}
+.nav-link:hover {
+  color: #ffffff;
+}
+[data-theme="light"] .nav-link {
+  color: #71717a;
+}
+[data-theme="light"] .nav-link:hover {
+  color: #18181b;
+}
+
+/* ─── Toggle buttons (lang / theme) ───────────────────────────────────── */
+.toggle-btn {
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.05);
+  color: #d4d4d8;
+  cursor: pointer;
+  transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+.toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+[data-theme="light"] .toggle-btn {
+  border-color: rgba(0, 0, 0, 0.10);
+  background: rgba(0, 0, 0, 0.04);
+  color: #52525b;
+}
+[data-theme="light"] .toggle-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: #18181b;
+}
+
+/* ─── Footer ───────────────────────────────────────────────────────────── */
+.footer-glass {
+  border-color: rgba(255, 255, 255, 0.10);
+}
+[data-theme="light"] .footer-glass {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+.footer-link {
+  color: #a1a1aa;
+}
+.footer-link:hover {
+  color: #ffffff;
+}
+[data-theme="light"] .footer-link {
+  color: #71717a;
+}
+[data-theme="light"] .footer-link:hover {
+  color: #18181b;
+}
+.footer-text-color {
+  color: #a1a1aa;
+}
+[data-theme="light"] .footer-text-color {
+  color: #52525b;
+}
+.footer-text-subtle {
+  color: #71717a;
+}
+[data-theme="light"] .footer-text-subtle {
+  color: #a1a1aa;
+}
+
+/* ─── Glass base ───────────────────────────────────────────────────────── */
+.glass {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+[data-theme="light"] .glass {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* ─── Hero CTA cards ───────────────────────────────────────────────────── */
+.hero-cta-card {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  transition: background 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+.hero-cta-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+[data-theme="light"] .hero-cta-card {
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(0, 0, 0, 0.10);
+}
+[data-theme="light"] .hero-cta-card:hover {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.60);
+}
+
+/* ─── Skill cards ──────────────────────────────────────────────────────── */
+.skill-card {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 250ms ease, border-color 250ms ease, box-shadow 250ms ease, color 250ms ease;
+}
+.skill-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.08);
+}
+[data-theme="light"] .skill-card {
+  background: rgba(255, 255, 255, 0.62);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+[data-theme="light"] .skill-card:hover {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.10);
+}
+
+/* ─── Project cards ────────────────────────────────────────────────────── */
+.project-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 300ms ease, box-shadow 300ms ease, background 300ms ease, border-color 300ms ease, color 300ms ease;
+}
+.project-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.28),
+    0 0 28px rgba(56, 189, 248, 0.12),
+    0 0 52px rgba(168, 85, 247, 0.08),
+    0 20px 40px rgba(0, 0, 0, 0.45);
+}
+[data-theme="light"] .project-card {
+  background: rgba(255, 255, 255, 0.58);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+[data-theme="light"] .project-card:hover {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.30),
+    0 0 28px rgba(56, 189, 248, 0.10),
+    0 20px 40px rgba(0, 0, 0, 0.10);
+}
+
+/* ─── Skill badges ─────────────────────────────────────────────────────── */
+.skill-badge {
+  transition: transform 200ms ease, background 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  cursor: default;
+}
+.skill-badge:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.20), inset 0 0 8px rgba(56, 189, 248, 0.05);
+  border-color: rgba(56, 189, 248, 0.30) !important;
+}
+[data-theme="light"] .skill-badge:hover {
+  background: rgba(56, 189, 248, 0.12) !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+
+/* ─── Glass form inputs ────────────────────────────────────────────────── */
+.glass-input {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f4f4f5;
+  transition: border-color 200ms ease, background 200ms ease, box-shadow 200ms ease, color 200ms ease;
+}
+.glass-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(56, 189, 248, 0.40);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.12), 0 0 16px rgba(56, 189, 248, 0.08);
+}
+.glass-input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+[data-theme="light"] .glass-input {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #18181b;
+}
+[data-theme="light"] .glass-input:focus {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(56, 189, 248, 0.50);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.15), 0 0 16px rgba(56, 189, 248, 0.08);
+}
+[data-theme="light"] .glass-input::placeholder {
+  color: rgba(0, 0, 0, 0.30);
+}
+
+/* ─── CTA shimmer button ───────────────────────────────────────────────── */
+.btn-shimmer {
+  background: linear-gradient(135deg, #38bdf8 0%, #a855f7 40%, #ec4899 75%, #38bdf8 100%);
+  background-size: 200% auto;
+  color: #ffffff;
+  border: none !important;
+  transition: background-position 600ms ease, transform 200ms ease, box-shadow 300ms ease, opacity 200ms ease;
+}
+.btn-shimmer:hover:not(:disabled) {
+  background-position: right center;
+  transform: translateY(-1px);
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.48), 0 6px 24px rgba(0, 0, 0, 0.30);
+}
+.btn-shimmer:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ─── Section gradient divider ─────────────────────────────────────────── */
+.section-divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.30) 30%,
+    rgba(168, 85, 247, 0.30) 70%,
+    transparent 100%
+  );
+}
+[data-theme="light"] .section-divider {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.22) 30%,
+    rgba(168, 85, 247, 0.22) 70%,
+    transparent 100%
+  );
+}

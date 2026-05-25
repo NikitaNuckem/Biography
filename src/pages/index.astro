@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroMotion from "../components/HeroMotion.jsx";
+import About from "../components/About.jsx";
+import Skills from "../components/Skills.jsx";
+import Projects from "../components/Projects.jsx";
+import Music from "../components/Music.jsx";
+import Contact from "../components/Contact.jsx";
+---
+
+<BaseLayout title="Nikita — Frontend Aura">
+  <HeroMotion client:load />
+
+  <div class="section-divider mt-12" aria-hidden="true"></div>
+  <About client:load />
+
+  <div class="section-divider mt-12" aria-hidden="true"></div>
+  <Skills client:load />
+
+  <div class="section-divider mt-12" aria-hidden="true"></div>
+  <Projects client:load />
+
+  <div class="section-divider mt-12" aria-hidden="true"></div>
+  <Music client:load />
+
+  <div class="section-divider mt-12" aria-hidden="true"></div>
+  <Contact client:load />
+</BaseLayout>
